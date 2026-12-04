@@ -1,0 +1,21 @@
+*
+!.gitignore
+
+# Only the approved public demo thumbnails belong in Git.
+!posts/
+!posts/thumbnails/
+!posts/thumbnails/laravel-hien-dai-cho-ung-dung-tin-tuc.webp
+!posts/thumbnails/mo-hinh-ai-nho-toi-uu-chi-phi.webp
+!posts/thumbnails/nam-nguyen-tac-bao-ve-tai-khoan.webp
+!posts/thumbnails/dien-toan-dam-may-thay-doi-phat-hanh-phan-mem.webp
+!posts/thumbnails/tu-du-lieu-tho-den-quyet-dinh-kinh-doanh.webp
+!posts/thumbnails/thiet-ke-api-de-bao-tri.webp
+!posts/thumbnails/chon-laptop-cho-lap-trinh-vien.webp
+!posts/thumbnails/thiet-bi-iot-va-bao-mat-ngay-tu-thiet-ke.webp
+!posts/thumbnails/startup-cong-nghe-do-luong-truoc-khi-mo-rong.webp
+!posts/thumbnails/ma-nguon-mo-giup-doi-ngu-nho-tang-toc.webp
+!posts/thumbnails/chuyen-doi-so-bat-dau-tu-quy-trinh.webp
+!posts/thumbnails/ung-dung-ai-co-trach-nhiem-trong-toa-soan.webp
+!posts/thumbnails/devops-va-van-hoa-cai-tien-lien-tuc.webp
+!posts/thumbnails/tu-dong-hoa-bao-cao-doanh-nghiep.webp
+!posts/thumbnails/xu-huong-nghe-nghiep-lap-trinh-php.webp

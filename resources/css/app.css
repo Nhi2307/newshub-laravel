@@ -1,0 +1,251 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Noto Serif', Georgia, serif;
+    --font-mono: 'Noto Serif', Georgia, serif;
+    --font-serif: 'Noto Serif', Georgia, serif;
+    --font-heading: 'Noto Serif', Georgia, serif;
+
+    --color-paper: #FFFFFF;
+    --color-paper-light: #F5F7FA;
+    --color-surface: #FFFFFF;
+    --color-ink: #111827;
+    --color-ink-muted: #475569;
+    --color-ink-light: #6B7280;
+    --color-line: #E5E7EB;
+    --color-line-light: #F1F5F9;
+    --color-line-strong: #0F172A;
+    --color-control: #7F8EA3;
+
+    --color-lime: #1D4ED8;
+    --color-lime-hover: #1E40AF;
+    --color-pink: #EFF6FF;
+    --color-danger: #DC2626;
+    --color-success: #16A34A;
+
+    --shadow-brutal-sm: 1px 1px 0px #0F172A;
+    --shadow-brutal: 2px 2px 0px #0F172A;
+    --shadow-brutal-lg: 4px 4px 0px #0F172A;
+    --shadow-brutal-lime: 2px 2px 0px #1D4ED8;
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --color-paper: #0F1726;
+        --color-paper-light: #182436;
+        --color-surface: #1D2A3C;
+        --color-ink: #E2E8F0;
+        --color-ink-muted: #B6C2D3;
+        --color-ink-light: #94A3B8;
+        --color-line: #3B4C63;
+        --color-line-light: #29384D;
+        --color-line-strong: #64748B;
+        --color-control: #526983;
+        --color-pink: #1E3453;
+        --theme-field-border: var(--color-control);
+    }
+
+    ::selection {
+        background-color: #1D4ED8;
+        color: #FFFFFF;
+    }
+
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        letter-spacing: -0.01em;
+    }
+
+    /* Crisp form controls defaults */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="search"],
+    input[type="url"],
+    input[type="tel"],
+    textarea,
+    select {
+        border-color: var(--theme-field-border, #CBD5E1);
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        border-color: #1D4ED8;
+        box-shadow: 0 0 0 2px rgb(29 78 216 / 0.25);
+    }
+}
+
+/* Keep technical content monospace above layered UI font utilities and editor styles. */
+code,
+pre,
+kbd,
+samp,
+.ql-editor .ql-code-block-container,
+.ql-editor .ql-code-block,
+:is(code, pre, kbd, samp, .ql-code-block-container, .ql-code-block) .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Data tables become stacked cards on phones so every action stays reachable without sideways scrolling. */
+@media (width < 40rem) {
+    .stack-table,
+    .stack-table > tbody,
+    .stack-table > tbody > tr,
+    .stack-table > tbody > tr > td {
+        display: block;
+        min-width: 0;
+    }
+    .stack-table > thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .stack-table > tbody > tr {
+        padding: 0.875rem 1rem;
+    }
+    .stack-table > tbody > tr:has(> td[colspan] > [data-admin-children-drawer]) {
+        padding: 0;
+    }
+    .stack-table > tbody > tr > td {
+        padding: 0.25rem 0;
+        text-align: left;
+        white-space: normal;
+    }
+    .stack-table > tbody > tr > td[colspan] {
+        padding: 0;
+    }
+    .stack-table > tbody > tr > td:not(:first-child, :last-child) {
+        display: inline-block;
+        margin-right: 0.75rem;
+        vertical-align: middle;
+    }
+    .stack-table > tbody > tr > td:last-child > .justify-end {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding-top: 0.25rem;
+    }
+    .stack-table > tbody > tr > td:last-child > .justify-end :is(a, button) {
+        min-height: 2.25rem;
+        padding-inline: 0.75rem;
+    }
+}
+
+@layer components {
+    .article-content :is(ul, ol) {
+        padding-left: 1.5rem;
+    }
+    .article-content ul {
+        list-style-type: disc;
+    }
+    .article-content ol {
+        list-style-type: decimal;
+    }
+    .article-content :is(h2, h3) {
+        color: var(--color-ink);
+        font-weight: 700;
+        line-height: 1.35;
+    }
+    .article-content h2 {
+        padding-top: 0.75rem;
+        font-size: 1.4em;
+    }
+    .article-content h3 {
+        padding-top: 0.5rem;
+        font-size: 1.2em;
+    }
+    .article-content > :first-child {
+        padding-top: 0;
+    }
+    .article-content blockquote {
+        border-left: 4px solid var(--color-lime);
+        padding: 0.25rem 0 0.25rem 1.25rem;
+        color: var(--color-ink-muted);
+        font-style: italic;
+    }
+    .article-content a {
+        color: var(--color-lime);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+@layer utilities {
+    .hover\:bg-paper:hover {
+        background-color: var(--color-paper-light);
+    }
+
+    /* Quy tắc tương phản: Nền tối (bg-ink hoặc bg-lime) thì chữ bắt buộc phải là màu trắng sáng */
+    .bg-lime {
+        color: #FFFFFF;
+    }
+    .bg-ink {
+        color: #FFFFFF;
+    }
+
+    /* Hide scrollbars for clean horizontal subcategory track */
+    .scrollbar-none::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-none {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
+
+/* Existing templates also use explicit light colors for borders and panels. */
+@layer utilities {
+    :root[data-theme="dark"] :is(.border-\[\#E2E8F0\], .border-\[\#CBD5E1\], .border-\[\#BFDBFE\]) {
+        border-color: var(--color-line);
+    }
+
+    :root[data-theme="dark"] .divide-\[\#E2E8F0\] > :not(:last-child) {
+        border-color: var(--color-line);
+    }
+
+    :root[data-theme="dark"] .hover\:border-\[\#CBD5E1\]:hover {
+        border-color: var(--color-control);
+    }
+
+    :root[data-theme="dark"] :is(.bg-white, .bg-\[\#EFF6FF\], .bg-\[\#F3F4F6\], .bg-\[\#dce6f2\]) {
+        background-color: var(--color-surface);
+    }
+
+    :root[data-theme="dark"] .text-\[\#6B7280\] {
+        color: var(--color-ink-light);
+    }
+
+    :root[data-theme="dark"] .bg-ink,
+    :root[data-theme="dark"] .hover\:bg-ink:hover {
+        background-color: #334155;
+    }
+}
+
+[data-theme-icon="sun"] {
+    display: none;
+    color: #FACC15;
+}
+
+:root[data-theme="dark"] [data-theme-icon="moon"] {
+    display: none;
+}
+
+:root[data-theme="dark"] [data-theme-icon="sun"] {
+    display: block;
+}

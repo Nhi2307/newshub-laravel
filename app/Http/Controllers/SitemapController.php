@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use App\Models\Post;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Response;
+
+class SitemapController extends Controller
+{
+    /** Return only URLs that are currently reachable from the public website. */
+    public function __invoke(): Response
+    {
+        $posts = Post::query()
+            ->publiclyVisible()
+            ->select('id', 'slug', 'updated_at')
+            ->orderBy('id')
+            ->get();
+
+        $categories = Category::query()
+            ->publiclyVisible()
+            ->whereHas('posts', fn (Builder $query): Builder => $query->publiclyVisible())
+            ->select('id', 'slug', 'updated_at')
+            ->orderBy('id')
+            ->get();
+
+        return response()
+            ->view('sitemap', compact('posts', 'categories'))
+            ->header('Content-Type', 'application/xml; charset=UTF-8')
+            ->header('Cache-Control', 'public, max-age=300');
+    }
+}
